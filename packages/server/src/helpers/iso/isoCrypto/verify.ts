@@ -6,15 +6,17 @@ import {
   isCOSEPublicKeyEC2,
   isCOSEPublicKeyOKP,
   isCOSEPublicKeyRSA,
+  isCOSEPublicKeyAKP,
 } from '../../cose.ts';
 import { verifyEC2 } from './verifyEC2.ts';
 import { verifyRSA } from './verifyRSA.ts';
 import { verifyOKP } from './verifyOKP.ts';
+import { verifyAKP } from './verifyAKP.ts';
 import { unwrapEC2Signature } from './unwrapEC2Signature.ts';
 import type { Uint8Array_ } from '../../../types/index.ts';
 
 /**
- * Verify signatures with their public key. Supports EC2 and RSA public keys.
+ * Verify signatures with their public key. Supports EC2, RSA, OKP, and AKP public keys.
  */
 export function verify(opts: {
   cosePublicKey: COSEPublicKey;
@@ -40,6 +42,8 @@ export function verify(opts: {
     return verifyRSA({ cosePublicKey, signature, data, shaHashOverride });
   } else if (isCOSEPublicKeyOKP(cosePublicKey)) {
     return verifyOKP({ cosePublicKey, signature, data });
+  } else if (isCOSEPublicKeyAKP(cosePublicKey)) {
+    return verifyAKP({ cosePublicKey, signature, data });
   }
 
   const kty = cosePublicKey.get(COSEKEYS.kty);

@@ -4,4 +4,7 @@ export type SubtleCryptoKeyAlgName =
   | 'ECDSA'
   | 'Ed25519'
   | 'RSASSA-PKCS1-v1_5'
-  | 'RSA-PSS';
+  | 'RSA-PSS'
+  | 'ML-DSA-44'
+  | 'ML-DSA-65'
+  | 'ML-DSA-87';

@@ -29,7 +29,8 @@ export function getWebCrypto(): Promise<Crypto> {
     const _globalThisCrypto = _getWebCryptoInternals.stubThisGlobalThisCrypto();
 
     if (_globalThisCrypto) {
-      webCrypto = _globalThisCrypto;
+      // The generated DOM shim can lag behind Deno's bundled lib.dom types.
+      webCrypto = _globalThisCrypto as Crypto;
       return resolve(webCrypto);
     }
 
