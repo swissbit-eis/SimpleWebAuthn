@@ -146,7 +146,7 @@ app.get('/generate-registration-options', async (req, res) => {
     /**
      * Support the two most common algorithms: ES256, and RS256
      */
-    supportedAlgorithmIDs: [-7, -257],
+    supportedAlgorithmIDs: [-49, -7, -257],
   };
 
   const options = await generateRegistrationOptions(opts);
